@@ -41,3 +41,32 @@ No final, responda `s` para ver a explicação do raciocínio.
 ## Executar online (sem instalar nada)
 Cole os dois arquivos em um compilador online que aceite múltiplos arquivos
 (ex.: Replit, ou Google Colab enviando os arquivos) e rode `oficina_json.py`.
+
+## Dicionário de Regras da Base de Conhecimento (24 Regras)
+
+| Regra | Condições (Fatos) | Setor Encaminhado | Urgente |
+|---|---|---|---|
+| **#1** | Fumaça preta E perda de potência | Injeção Eletrônica | Não |
+| **#2** | Fumaça branca E superaquecimento | Motor | Não |
+| **#3** | Fumaça azul no escapamento | Motor | Não |
+| **#4** | Luz de óleo acesa E ruído no motor | Mecânica Geral | **Sim** |
+| **#5** | Dificuldade para ligar E bateria não fraca | Elétrica/Motor | Não |
+| **#6** | Motor engasga E km > 60.000 E revisão > 10.000 km | Motor | Não |
+| **#7** | Superaquecimento E sem fumaça | Motor | Não |
+| **#8** | Dificuldade para ligar E faróis fracos | Elétrica | Não |
+| **#9** | Painel apaga E faróis fracos | Elétrica | Não |
+| **#10** | Luz de bateria acesa | Elétrica | Não |
+| **#11** | Bateria fraca E idade do veículo > 3 anos | Elétrica | Não |
+| **#12** | Dificuldade para ligar E bateria fraca E faróis normais | Elétrica | Não |
+| **#13** | Ruído agudo ao frear | Freios | Não |
+| **#14** | Pedal do freio fundo | Freios | **Sim** |
+| **#15** | Carro puxa para o lado E vibra ao frear | Freios | Não |
+| **#16** | Luz de freio acesa | Freios | Não |
+| **#17** | Ruído agudo ao frear E sem vibração | Freios | Não |
+| **#18** | Barulho ao passar em buracos | Suspensão | Não |
+| **#19** | Carro balança nas curvas | Suspensão | Não |
+| **#20** | Desgaste irregular do pneu E não puxa para o lado | Suspensão | Não |
+| **#21** | Direção pesada | Suspensão/Pneus | Não |
+| **#22** | Carro puxa para o lado E volante vibra na estrada | Alinhamento e Balanceamento | Não |
+| **#23** | Desgaste irregular do pneu E puxa para o lado | Alinhamento e Balanceamento | Não |
+| **#24** | Ar não gela E ar liga normalmente | Ar-condicionado | Não |
