@@ -70,3 +70,62 @@ Cole os dois arquivos em um compilador online que aceite múltiplos arquivos
 | **#22** | Carro puxa para o lado E volante vibra na estrada | Alinhamento e Balanceamento | Não |
 | **#23** | Desgaste irregular do pneu E puxa para o lado | Alinhamento e Balanceamento | Não |
 | **#24** | Ar não gela E ar liga normalmente | Ar-condicionado | Não |
+
+def fatos_base():
+    """Retorna um dicionário padrão sem sintomas ativos."""
+    return {
+        "ruido_motor": False,
+        "perda_potencia": False,
+        "superaquecimento": False,
+        "luz_oleo_acesa": False,
+        "dificuldade_ligar": False,
+        "motor_engasga": False,
+        "bateria_fraca": False,
+        "farol_fraco": False,
+        "painel_apaga": False,
+        "luz_bateria_acesa": False,
+        "pedal_freio_fundo": False,
+        "carro_puxa_lado": False,
+        "vibracao_ao_frear": False,
+        "luz_freio_acesa": False,
+        "barulho_em_buracos": False,
+        "carro_balanca_curva": False,
+        "desgaste_irregular_pneu": False,
+        "direcao_pesada": False,
+        "ar_nao_gela": False,
+        "ar_nao_liga": False,
+        "vibracao_no_volante": False,
+        "fumaca_escapamento": "nenhuma",
+        "ruido_ao_frear": "nenhum",
+        "idade_veiculo": 2,
+        "quilometragem": 30000,
+        "ultima_revisao_km": 5000,
+    }
+
+
+def rodar_testes():
+    # Cenário 1: Caso urgente de lubrificação (Regra 4)
+    cenario1 = fatos_base()
+    cenario1["luz_oleo_acesa"] = True
+    cenario1["ruido_motor"] = True
+    res1 = executar_inferencia(cenario1)
+    assert any(d["id"] == 4 and d["urgente"] for d in res1), "Falha na Regra 4"
+
+    # Cenário 2: Problema na junta do cabeçote (Regra 2)
+    cenario2 = fatos_base()
+    cenario2["fumaca_escapamento"] = "branca"
+    cenario2["superaquecimento"] = True
+    res2 = executar_inferencia(cenario2)
+    assert any(d["id"] == 2 and d["setor"] == "Motor" for d in res2), "Falha na Regra 2"
+
+    # Cenário 3: Caso inconclusivo (nenhuma regra dispara)
+    cenario3 = fatos_base()
+    res3 = executar_inferencia(cenario3)
+    assert len(res3) == 0, "Falha no tratamento de caso sem diagnóstico"
+    assert "Não foi possível concluir" in explicar(res3)[0]
+
+    print("Todos os cenários de teste passaram com sucesso!")
+
+
+if __name__ == "__main__":
+    rodar_testes()
